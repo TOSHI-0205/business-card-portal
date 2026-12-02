@@ -1,0 +1,103 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #111;
+  overscroll-behavior-x: contain;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+/* 横スワイプ（CSS scroll-snap。JavaScriptなし） */
+.deck {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  outline: none;
+}
+.deck::-webkit-scrollbar { display: none; }
+
+.card {
+  flex: 0 0 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* カードの幅：画面幅・上限480px・画面の高さに収まる幅 のうち最小（縦横比 1300:2150） */
+.frame {
+  --w: min(100vw, 480px, calc(100vh * 0.6047));
+  position: relative;
+  width: var(--w);
+}
+@supports (height: 100dvh) {
+  .frame { --w: min(100vw, 480px, calc(100dvh * 0.6047)); }
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 横向きなど高さが低い画面：高さに合わせて縮めず、幅を保って縦にスクロールできるようにする */
+@media (max-height: 520px) {
+  .card { align-items: flex-start; overflow-y: auto; overflow-x: hidden; }
+  .frame { --w: min(100vw, 480px); }
+}
+
+/* 表面の案内（画像の邪魔にならない小ささ） */
+.hint {
+  position: absolute;
+  right: 6%;
+  bottom: 2.6%;
+  margin: 0;
+  font-size: max(11px, calc(var(--w) * 0.032));
+  color: #3c3c3c;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+/* 裏面のボタン：吹き出しの空き（画像比で左50%・上49.5%・幅40.8%・高さ7%） */
+.cta {
+  position: absolute;
+  left: 50%;
+  top: 52.8%;
+  transform: translateY(-50%);
+  width: 40.8%;
+  height: 7%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.4em;
+  border-radius: 999px;
+  background: #e8590c;
+  color: #fff;
+  font-size: max(12px, calc(var(--w) * 0.036));
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.cta:active { transform: translateY(calc(-50% + 1px)); background: #c94a08; }
+.cta:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
