@@ -45,7 +45,7 @@
           <div class="featured-video__wrapper">
             <iframe
               src="https://www.youtube.com/embed/oBTXxKK1w7k"
-              title="TOSSYとは"
+              title="TOSHIとは"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
             ></iframe>
@@ -64,15 +64,11 @@
         <ul class="link-grid">
           <!-- 追加・並び替えは li.card-link を複製するだけ -->
           <li>
-            <a
-              class="card-link"
-              href="https://example.com/ai-terakoya"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <!-- AI寺子屋：近日公開のため、リンクなし（押しても移動しない） -->
+            <a class="card-link">
 
               <div class="card-link__content">
-                <h3 class="card-link__title">AI寺子屋</h3>
+                <h3 class="card-link__title">AI寺子屋<span class="card-link__note">（近日公開）</span></h3>
                 <p class="card-link__text">AIをもっと身近に　学びと実践の場</p>
               </div>
               <span class="card-link__arrow" aria-hidden="true">→</span>
@@ -80,15 +76,11 @@
           </li>
 
           <li>
-            <a
-              class="card-link"
-              href="https://www.youtube.com/@YOUR_CHANNEL"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <!-- YouTubeチャンネル：近日公開のため、リンクなし（押しても移動しない） -->
+            <a class="card-link">
 
               <div class="card-link__content">
-                <h3 class="card-link__title">YouTubeチャンネル</h3>
+                <h3 class="card-link__title">YouTubeチャンネル<span class="card-link__note">（近日公開）</span></h3>
                 <p class="card-link__text">AI活用・AI活用支援・創作などの発信</p>
               </div>
               <span class="card-link__arrow" aria-hidden="true">→</span>
@@ -96,19 +88,42 @@
           </li>
 
           <li>
-            <a
-              class="card-link"
-              href="https://www.amazon.co.jp/s?k=TOSSY"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <!-- とっしぃらぢお：URL未定のため、リンクなし（押しても移動しない） -->
+            <a class="card-link">
 
               <div class="card-link__content">
-                <h3 class="card-link__title">Kindle出版作品</h3>
-                <p class="card-link__text">電子書籍一覧</p>
+                <h3 class="card-link__title">とっしぃらぢお<span class="card-link__note">（近日公開）</span></h3>
+                <p class="card-link__text">Standfm</p>
               </div>
               <span class="card-link__arrow" aria-hidden="true">→</span>
             </a>
+          </li>
+
+          <li>
+            <!-- Kindle出版作品：カード自体はリンクなし。表紙ごとにAmazonの本のページへ -->
+            <div class="card-link card-link--books">
+              <div class="card-link__content">
+                <h3 class="card-link__title">Kindle出版作品<span class="card-link__note">（直近3作品）</span></h3>
+                <p class="card-link__text">電子書籍一覧</p>
+              </div>
+              <ul class="book-shelf">
+                <li>
+                  <a class="book-shelf__link" href="https://www.amazon.co.jp/dp/B0HTZ661R3" target="_blank" rel="noopener noreferrer">
+                    <img class="book-shelf__cover" src="assets/books/muse.webp" width="400" height="640" loading="lazy" alt="Museでちゃっちゃとアプリ作ってみました。: スマホでサクッとできるAI秘書入門（Amazonで見る）">
+                  </a>
+                </li>
+                <li>
+                  <a class="book-shelf__link" href="https://www.amazon.co.jp/dp/B0HDZM7BXZ" target="_blank" rel="noopener noreferrer">
+                    <img class="book-shelf__cover" src="assets/books/dopagaki.webp" width="400" height="640" loading="lazy" alt="ドパガキの末路: ドーパミン中毒からの解放（Amazonで見る）">
+                  </a>
+                </li>
+                <li>
+                  <a class="book-shelf__link" href="https://www.amazon.co.jp/dp/B0HG187KX1" target="_blank" rel="noopener noreferrer">
+                    <img class="book-shelf__cover" src="assets/books/tempu.webp" width="400" height="640" loading="lazy" alt="TEMPU×AI: 中村天風に学ぶ、AI時代のマインドセット（Amazonで見る）">
+                  </a>
+                </li>
+              </ul>
+            </div>
           </li>
 
           <li>

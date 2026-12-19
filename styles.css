@@ -482,6 +482,15 @@ img {
   margin-bottom: 0.15rem;
 }
 
+/* タイトル横の補足（近日公開・直近3作品など） */
+.card-link__note {
+  margin-left: 0.5em;
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
 .card-link__text {
   font-size: 0.75rem;
   color: var(--color-text-muted);
@@ -498,6 +507,61 @@ img {
 .card-link:hover .card-link__arrow {
   transform: translateX(4px);
   color: var(--color-accent);
+}
+
+/* リンクのないカード（近日公開など）：マウスを乗せても反応させない */
+.card-link:not([href]):hover {
+  border-color: var(--color-border);
+  background: var(--surface-card);
+}
+
+.card-link:not([href]):hover .card-link__arrow {
+  transform: none;
+  color: var(--color-text-subtle);
+}
+
+/* Kindle出版作品：表紙を3冊並べるカード */
+.card-link--books {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.card-link--books:hover {
+  border-color: var(--color-border);
+  background: var(--surface-card);
+}
+
+.book-shelf {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.book-shelf__link {
+  display: block;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.book-shelf__link:hover,
+.book-shelf__link:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--color-border-hover);
+}
+
+.book-shelf__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.book-shelf__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 8;
 }
 
 /* 強調バリエーション（必要に応じて付与） */
