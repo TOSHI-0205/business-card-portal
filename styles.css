@@ -201,19 +201,30 @@ img {
 .hero__tagline {
   font-family: var(--font-serif);
   font-size: clamp(1rem, 4vw, 1.15rem);
-  color: var(--color-text-muted);
+  color: #a9afb8; /* ダークシルバー */
   margin-bottom: var(--space-lg);
-  letter-spacing: 0.05em;
-  -webkit-text-stroke: 0.6px #c9a227;
-  paint-order: stroke fill;
+  letter-spacing: 0.08em;
   text-shadow:
-    -1px -1px 0 rgba(212, 175, 55, 0.85),
-    1px -1px 0 rgba(255, 223, 100, 0.75),
-    -1px 1px 0 rgba(191, 149, 63, 0.85),
-    1px 1px 0 rgba(252, 246, 186, 0.7),
-    0 0 6px rgba(255, 215, 0, 0.35),
-    0 0 14px rgba(212, 175, 55, 0.25);
-  animation: goldShimmer 3.5s ease-in-out infinite;
+    0 0 2px rgba(230, 236, 248, 0.55),
+    0 0 9px rgba(155, 178, 225, 0.3),
+    0 0 22px rgba(115, 145, 205, 0.15);
+  animation: silverGlow 4s ease-in-out infinite;
+}
+
+/* ちょいネオン（青みシルバー）：光にうっすら紺を混ぜ、ゆっくり強まる・弱まる */
+@keyframes silverGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 2px rgba(230, 236, 248, 0.55),
+      0 0 9px rgba(155, 178, 225, 0.3),
+      0 0 22px rgba(115, 145, 205, 0.15);
+  }
+  50% {
+    text-shadow:
+      0 0 3px rgba(240, 244, 252, 0.75),
+      0 0 12px rgba(165, 186, 232, 0.42),
+      0 0 30px rgba(125, 155, 215, 0.22);
+  }
 }
 
 .hero__lead {
